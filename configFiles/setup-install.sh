@@ -1,0 +1,21 @@
+bin/magento setup:install \
+--base-url=http://localhost:8080 \
+--db-host=alphamage_mariadb \
+--db-name=alphamage_magento \
+--db-user=root \
+--db-password=12345678a \
+--backend-frontname=admin \
+--admin-firstname=admin \
+--admin-lastname=admin \
+--admin-email=admin@admin.com \
+--admin-user=admin \
+--admin-password=12345678a \
+--language=en_US \
+--currency=USD \
+--timezone=America/Chicago \
+--use-rewrites=1 \
+--search-engine=opensearch \
+--opensearch-host=alphamage_opensearch3 \
+--opensearch-port=9200 \
+--opensearch-index-prefix=magento2 \
+--opensearch-timeout=15

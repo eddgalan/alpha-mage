@@ -1,0 +1,37 @@
+services:
+  alphamage_web:
+    build: .
+    container_name: alphamage_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./mage-app:/var/www/html
+      - alphamage_cron_data:/var/spool/cron/crontabs
+
+  alphamage_mariadb:
+    image: mariadb:12.3
+    container_name: alphamage_mariadb
+    volumes:
+      - alphamage_mariadb_data:/var/lib/mysql
+      - alphamage_mariadb_logs:/var/log/mysql/
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=12345678a
+
+  alphamage_opensearch3:
+    image: opensearchproject/opensearch:3
+    container_name: alphamage_opensearch3
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+    ports:
+      - "9200:9200"
+
+volumes:
+  alphamage_mariadb_data:
+    name: alphamage_mariadb_data
+  alphamage_mariadb_logs:
+    name: alphamage_mariadb_logs
+  alphamage_cron_data:
+    name: alphamage_cron_data
